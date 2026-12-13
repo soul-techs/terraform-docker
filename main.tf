@@ -30,7 +30,7 @@ resource "docker_container" "web" {
   ports {
 
     internal = 80
-    external = 8087
+    external = var.port_web
   }
 
 }
@@ -41,7 +41,7 @@ resource "docker_container" "web2" {
 
   ports {
     internal = 80
-    external = 8088
+    external = var.port_web2
 
   }
 

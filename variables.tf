@@ -1,17 +1,9 @@
-variable "port_web" {
-
-  description = "Port externe du premier conteneur"
-
-  type    = number
-  default = 8087
-
-}
-
-
-variable "port_web2" {
-
-  description = "Port externe du second conteneur"
-  type        = number
-  default     = 8088
-
+variable "conteneurs" {
+  description = "Nom du conteneur et port externe"
+  type        = map(number)
+  default = {
+    "nginx-web"  = 8087
+    "nginx-web2" = 8088
+    "nginx-web3" = 8089
+  }
 }

@@ -22,28 +22,25 @@ resource "docker_image" "nginx" {
 
 }
 
-resource "docker_container" "web" {
-  name  = "nginx-web"
-  image = docker_image.nginx.image_id
 
+resource "docker_container" "web" {
+  for_each = var.conteneurs
+  name     = each.key
+  image    = docker_image.nginx.image_id
 
   ports {
-
     internal = 80
-    external = var.port_web
+    external = each.value
   }
 
 }
 
-resource "docker_container" "web2" {
-  name  = "nginx-web2"
-  image = docker_image.nginx.image_id
-
-  ports {
-    internal = 80
-    external = var.port_web2
-
-  }
-
+moved {
+  from = docker_container.web
+  to   = docker_container.web["nginx-web"]
+}
+moved {
+  from = docker_container.web2
+  to   = docker_container.web["nginx-web2"]
 }
 

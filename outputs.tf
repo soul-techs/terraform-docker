@@ -1,11 +1,3 @@
-output "url_web" {
-
-  value = "http://localhost:${var.port_web}"
-
-}
-
-
-output "url_web2" {
-  value = "http://localhost:${var.port_web2}"
-
+output "urls" {
+  value = [for port in values(var.conteneurs) : "http://localhost:${port}"]
 }

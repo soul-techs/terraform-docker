@@ -12,3 +12,9 @@ output "id" {
   description = "Identifiant du conteneur créé"
   value       = docker_container.this.id
 }
+
+output "memoire" {
+  description = "Memoire du conteneur"
+  value       = docker_container.this.memory
+
+}

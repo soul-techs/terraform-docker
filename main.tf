@@ -23,9 +23,10 @@ module "web" {
   source   = "./modules/nginx"
   for_each = var.conteneurs
 
-  nom   = each.key
-  port  = each.value
-  image = docker_image.nginx.image_id
+  nom     = each.key
+  port    = each.value.port
+  memoire = each.value.memoire
+  image   = docker_image.nginx.image_id
 }
 
 moved {

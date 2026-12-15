@@ -27,3 +27,13 @@ variable "image" {
     error_message = "L'identifiant de l'image ne peut pas être vide."
   }
 }
+
+variable "memoire" {
+  description = "Limite de mémoire du conteneur en méga-octets (Mo)"
+  type        = number
+
+  validation {
+    condition     = var.memoire >= 6
+    error_message = "La mémoire doit être d'au moins 6 Mo."
+  }
+}
